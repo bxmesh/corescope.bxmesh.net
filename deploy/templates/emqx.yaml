@@ -20,6 +20,8 @@ spec:
         {{- include "corescope.labels" . | nindent 8 }}
         app.kubernetes.io/name: emqx
     spec:
+      # Pod priority: a public site, apps-critical (cluster-platform priority-classes/; the owner, 3 December 2026).
+      priorityClassName: apps-critical
       automountServiceAccountToken: false
       securityContext:
         {{- include "corescope.podSecurity" (dict "uid" 1000) | nindent 8 }}
