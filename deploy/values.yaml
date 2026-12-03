@@ -17,13 +17,15 @@ emqx:
   # cluster-02 (2-3 November 2026, 16.5 h: p95 401 MiB, max 404 MiB) plus about a quarter; over the
   # 7 days to 24 November 2026 its memory max was 461 MiB, still under it. CPU request from those
   # 7 days: p95 7m, max 7m.
+  # Memory from 3 December 2026 (the owner): the request at its average working set, the limit at
+  # its peak plus a fifth (figures in the pull request).
   resources:
     requests:
       cpu: 25m
-      memory: 512Mi
+      memory: 352Mi
     limits:
       cpu: "2"
-      memory: 1Gi
+      memory: 576Mi
   # Users, admin accounts, sessions. New and empty; the restore Job copies cluster-01's
   # dmz/data/emqx into it (O163). Mounted at /opt/emqx/data.
   data:
@@ -50,10 +52,12 @@ corescope:
     # Used at most 30 MiB (the SQLite page cache it writes through is reclaimed at the limit).
     # The limit stays above the image's GOMEMLIMIT of 2GiB (corescope/Dockerfile). CPU request from
     # the 7 days to 24 November 2026: p95 7m, max 14m (memory max 45 MiB).
+    # Memory from 3 December 2026 (the owner): the request at its average working set, the limit at
+    # its peak plus a fifth (figures in the pull request); the limit stays, as above.
     resources:
       requests:
         cpu: 25m
-        memory: 128Mi
+        memory: 64Mi
       limits:
         cpu: "2"
         memory: 4Gi  # the owner, 3 November: keep generous limits while the history is short
@@ -66,10 +70,12 @@ corescope:
     # Requests from the 7 days to 24 November 2026: CPU p95 64m, max 108m; memory max 1,906 MiB,
     # above the old 1536Mi request, so now max plus a fifth.
     gomemlimit: 9GiB
+    # Memory from 3 December 2026 (the owner): the request at its average working set, the limit at
+    # its peak plus a fifth (figures in the pull request); the limit stays, as above.
     resources:
       requests:
         cpu: 100m
-        memory: 2304Mi
+        memory: 928Mi
       limits:
         cpu: "2"
         memory: 10Gi
@@ -100,12 +106,14 @@ discord:
     size: 1Gi
     keep: true
   # Memory request from the 7 days to 24 November 2026: max 36 MiB, plus a fifth.
+  # Memory from 3 December 2026 (the owner): the request at its average working set, the limit at
+  # its peak plus a fifth (figures in the pull request).
   resources:
     requests:
       cpu: 10m
-      memory: 48Mi
+      memory: 32Mi
     limits:
-      memory: 64Mi
+      memory: 48Mi
 
 # The routes, on BxMesh's own gateway (O73).
 route:
