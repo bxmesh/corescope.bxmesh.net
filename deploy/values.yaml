@@ -14,14 +14,14 @@ emqx:
     repository: ghcr.io/bxmesh/corescope.bxmesh.net/emqx
     tag: "5dd123ade5526d3dade042f908407bec0df5a448"  # CI writes the commit SHA here, on the pull request that changed emqx/ (O14)
   # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
+  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
   resources:
     requests:
       cpu: 10m
       memory: 352Mi
     limits:
-      cpu: 1450m
-      memory: 576Mi
+      cpu: 2350m
+      memory: 928Mi
   # Users, admin accounts, sessions. New and empty; the restore Job copies cluster-01's
   # dmz/data/emqx into it (O163). Mounted at /opt/emqx/data.
   data:
@@ -43,16 +43,16 @@ corescope:
   broker: mqtt://emqx:1883
   ingestor:
     # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-    # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
+    # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
     # The memory limit stays above the image's GOMEMLIMIT of 2GiB (corescope/Dockerfile), not at
-    # the review's figure (112Mi): the SQLite page cache it writes through is reclaimed at the limit.
+    # the review's figure (192Mi): the SQLite page cache it writes through is reclaimed at the limit.
     resources:
       requests:
         cpu: 5m
         memory: 32Mi
       limits:
-        cpu: 100m
-        memory: 4Gi  # the owner, 3 November: keep generous limits while the history is short
+        cpu: 170m
+        memory: 4Gi
   server:
     # Its packet store holds the last 7 days (corescope/config.json, retentionHours 168). The
     # store's own cap (maxMemoryMB 8192) bounds it. The limit stays above that cap, so the store
@@ -60,14 +60,14 @@ corescope:
     # not to trim too far). GOMEMLIMIT sits under the limit.
     gomemlimit: 9GiB
     # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-    # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
-    # The memory limit stays at 10Gi, as above, not at the review's figure (2688Mi).
+    # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
+    # The memory limit stays at 10Gi, as above, not at the review's figure (4352Mi).
     resources:
       requests:
         cpu: 25m
         memory: 768Mi
       limits:
-        cpu: "2"
+        cpu: 2250m
         memory: 10Gi
   # The SQLite database, the ingestor's stats file and its pre-upgrade backups. On cluster-01
   # it's on the T620's own disks (dmz_data), not CephFS.
@@ -96,14 +96,14 @@ discord:
     size: 1Gi
     keep: true
   # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
+  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
   resources:
     requests:
       cpu: 5m
       memory: 32Mi
     limits:
-      cpu: 65m
-      memory: 48Mi
+      cpu: 110m
+      memory: 80Mi
 
 # The routes, on BxMesh's own gateway (O73).
 route:
