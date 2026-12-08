@@ -1,0 +1,3 @@
+# Chart dependencies, fetched by helm dependency build (Argo CD does the same)
+deploy/charts/
+deploy/Chart.lock
