@@ -13,7 +13,7 @@ emqx:
   image:
     repository: ghcr.io/bxmesh/corescope.bxmesh.net/emqx
     tag: "5dd123ade5526d3dade042f908407bec0df5a448"  # CI writes the commit SHA here, on the pull request that changed emqx/ (O14)
-  # From the 8 December 2026 review (cluster-docs O1202): request the settled minimum (median of
+  # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
   # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
   resources:
     requests:
@@ -42,7 +42,7 @@ corescope:
   # The broker, in this namespace: plain MQTT, inside the cluster only.
   broker: mqtt://emqx:1883
   ingestor:
-    # From the 8 December 2026 review (cluster-docs O1202): request the settled minimum (median of
+    # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
     # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
     # The memory limit stays above the image's GOMEMLIMIT of 2GiB (corescope/Dockerfile), not at
     # the review's figure (112Mi): the SQLite page cache it writes through is reclaimed at the limit.
@@ -59,7 +59,7 @@ corescope:
     # can fill to its designed size without the server being killed (the owner, 3 November: careful
     # not to trim too far). GOMEMLIMIT sits under the limit.
     gomemlimit: 9GiB
-    # From the 8 December 2026 review (cluster-docs O1202): request the settled minimum (median of
+    # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
     # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
     # The memory limit stays at 10Gi, as above, not at the review's figure (2688Mi).
     resources:
@@ -95,7 +95,7 @@ discord:
     storageClassName: ceph-block
     size: 1Gi
     keep: true
-  # From the 8 December 2026 review (cluster-docs O1202): request the settled minimum (median of
+  # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
   # daily lows), limit the peak plus a fifth; figures in cluster-docs docs/reports/resources-2026-12-08.md.
   resources:
     requests:
