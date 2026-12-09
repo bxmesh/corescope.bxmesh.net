@@ -53,7 +53,6 @@ backups:
   # review: dmz-corescope/volsync-src-corescope-data/restic
   # review: dmz-corescope/volsync-src-emqx-data/restic
   # review: dmz-corescope/volsync-src-discord-relay-state/restic
-  # review: keep limit, CPU 2: Go takes restic's GOMAXPROCS from the CPU limit, so 2 CPUs mean 2 workers; with none it saw the whole node and was OOM-killed at 1Gi (cluster-platform #104)
   moverResources:
     limits: {cpu: "2", memory: 2Gi}
   restoreTest:
@@ -62,7 +61,6 @@ backups:
     # review: dmz-corescope/restore-test-corescope-data/restore-test
     # review: dmz-corescope/restore-test-emqx-data/restore-test
     # review: dmz-corescope/restore-test-discord-relay-state/restore-test
-    # review: keep limit, CPU 2, the movers' own: it bounds restic's workers
     resources:
       requests: {cpu: 100m, memory: 256Mi}
       limits: {cpu: "2", memory: 2Gi}
