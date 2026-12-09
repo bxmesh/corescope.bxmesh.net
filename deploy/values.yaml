@@ -13,15 +13,7 @@ emqx:
   image:
     repository: ghcr.io/bxmesh/corescope.bxmesh.net/emqx
     tag: "5dd123ade5526d3dade042f908407bec0df5a448"  # CI writes the commit SHA here, on the pull request that changed emqx/ (O14)
-  # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
-  resources:
-    requests:
-      cpu: 10m
-      memory: 352Mi
-    limits:
-      cpu: 2350m
-      memory: 928Mi
+  # Its requests and limits are in resources.yaml.
   # Users, admin accounts, sessions. New and empty; the restore Job copies cluster-01's
   # dmz/data/emqx into it (O163). Mounted at /opt/emqx/data.
   data:
@@ -42,33 +34,16 @@ corescope:
   # The broker, in this namespace: plain MQTT, inside the cluster only.
   broker: mqtt://emqx:1883
   ingestor:
-    # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-    # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
-    # The memory limit stays above the image's GOMEMLIMIT of 2GiB (corescope/Dockerfile), not at
-    # the review's figure (192Mi): the SQLite page cache it writes through is reclaimed at the limit.
-    resources:
-      requests:
-        cpu: 5m
-        memory: 32Mi
-      limits:
-        cpu: 170m
-        memory: 4Gi
+    # Its requests and limits are in resources.yaml, its memory limit kept above the image's
+    # GOMEMLIMIT of 2GiB (corescope/Dockerfile).
   server:
     # Its packet store holds the last 7 days (corescope/config.json, retentionHours 168). The
     # store's own cap (maxMemoryMB 8192) bounds it. The limit stays above that cap, so the store
     # can fill to its designed size without the server being killed (the owner, 3 November: careful
     # not to trim too far). GOMEMLIMIT sits under the limit.
     gomemlimit: 9GiB
-    # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-    # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
-    # The memory limit stays at 10Gi, as above, not at the review's figure (4352Mi).
-    resources:
-      requests:
-        cpu: 25m
-        memory: 768Mi
-      limits:
-        cpu: 2250m
-        memory: 10Gi
+    # Its requests and limits are in resources.yaml, its memory limit kept at 10Gi, above the
+    # store's cap and gomemlimit.
   # The SQLite database, the ingestor's stats file and its pre-upgrade backups. On cluster-01
   # it's on the T620's own disks (dmz_data), not CephFS.
   data:
@@ -95,15 +70,7 @@ discord:
     storageClassName: ceph-block
     size: 1Gi
     keep: true
-  # From the 8 December 2026 review (cluster-docs O1209): request the settled minimum (median of
-  # daily lows), limit twice the peak (O1210); figures in cluster-docs docs/reports/resources-2026-12-08.md.
-  resources:
-    requests:
-      cpu: 5m
-      memory: 32Mi
-    limits:
-      cpu: 110m
-      memory: 80Mi
+  # Its requests and limits are in resources.yaml.
 
 # The routes, on BxMesh's own gateway (O73).
 route:
@@ -210,12 +177,7 @@ backups:
     storageClassName: ceph-block
     accessModes: [ReadWriteOnce]
     capacity: 1Gi
-  # The movers' limits (as cluster-platform #104 for Prometheus'): restic sizes its workers by
-  # the CPUs it sees, and with no CPU limit it sees the whole node (48 on the R430) and was
-  # OOM-killed at 1Gi. Go takes its GOMAXPROCS from the CPU limit, so 2 CPUs mean 2 workers. Every
-  # volume here is well under 100 GB and 10,000 files, so 2Gi is ample. No requests, as before.
-  moverResources:
-    limits: {cpu: "2", memory: 2Gi}
+  # The movers' limits (moverResources) are in resources.yaml.
   # Every volume: 30 daily copies (R15), pruned weekly.
   retain:
     daily: 30
@@ -230,7 +192,4 @@ backups:
     # VolSync's own image, the release cluster-platform installs (volsync/), pinned by tag and
     # digest (quay.io, read 4 November 2026): the same restic as the movers.
     image: quay.io/backube/volsync:0.17.0@sha256:bbc884d4fa108534260025bf1255a1010ebb6bb8dac9ba4f4a77f437ca7f8fbd
-    resources:
-      requests: {cpu: 100m, memory: 256Mi}
-      # The same CPU limit as the movers: it bounds restic's workers.
-      limits: {cpu: "2", memory: 2Gi}
+    # Its requests and limits are in resources.yaml.
