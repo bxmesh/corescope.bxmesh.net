@@ -42,10 +42,10 @@ discord:
   # review: dmz-corescope/discord-relay/relay
   resources:
     requests:
-      cpu: 5m
+      cpu: 10m
       memory: 32Mi
     limits:
-      cpu: 110m
+      cpu: 140m
       memory: 80Mi
 
 backups:
@@ -54,7 +54,8 @@ backups:
   # review: dmz-corescope/volsync-src-emqx-data/restic
   # review: dmz-corescope/volsync-src-discord-relay-state/restic
   moverResources:
-    limits: {cpu: "2", memory: 2Gi}
+    requests: {cpu: 80m, memory: 96Mi}
+    limits: {cpu: "3050m", memory: 352Mi}
   restoreTest:
     # One block for all three restore tests (the backups library): left as it was by the
     # 8 December 2026 review, as only discord-relay-state's had run (#31).
@@ -62,5 +63,5 @@ backups:
     # review: dmz-corescope/restore-test-emqx-data/restore-test
     # review: dmz-corescope/restore-test-discord-relay-state/restore-test
     resources:
-      requests: {cpu: 100m, memory: 256Mi}
-      limits: {cpu: "2", memory: 2Gi}
+      requests: {cpu: 5m, memory: 32Mi}
+      limits: {cpu: "2050m", memory: 2Gi}
