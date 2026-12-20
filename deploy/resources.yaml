@@ -33,20 +33,20 @@ corescope:
     resources:
       requests:
         cpu: 25m
-        memory: 768Mi
+        memory: 800Mi
       limits:
-        cpu: 2250m
+        cpu: 3350m
         memory: 10Gi
 
 discord:
   # review: dmz-corescope/discord-relay/relay
   resources:
     requests:
-      cpu: 5m
-      memory: 32Mi
+      cpu: 10m
+      memory: 16Mi
     limits:
-      cpu: 110m
-      memory: 80Mi
+      cpu: 140m
+      memory: 64Mi
 
 backups:
   # VolSync's restic mover, one Job per volume (backups.volumes in values.yaml). No requests.
@@ -54,7 +54,8 @@ backups:
   # review: dmz-corescope/volsync-src-emqx-data/restic
   # review: dmz-corescope/volsync-src-discord-relay-state/restic
   moverResources:
-    limits: {cpu: "2", memory: 2Gi}
+    requests: {cpu: 55m, memory: 96Mi}
+    limits: {cpu: "2900m", memory: 352Mi}
   restoreTest:
     # One block for all three restore tests (the backups library): left as it was by the
     # 8 December 2026 review, as only discord-relay-state's had run (#31).
@@ -62,5 +63,5 @@ backups:
     # review: dmz-corescope/restore-test-emqx-data/restore-test
     # review: dmz-corescope/restore-test-discord-relay-state/restore-test
     resources:
-      requests: {cpu: 100m, memory: 256Mi}
-      limits: {cpu: "2", memory: 2Gi}
+      requests: {cpu: 5m, memory: 32Mi}
+      limits: {cpu: "2050m", memory: 2Gi}
