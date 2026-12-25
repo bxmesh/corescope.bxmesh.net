@@ -12,7 +12,7 @@ restored: true
 emqx:
   image:
     repository: ghcr.io/bxmesh/corescope.bxmesh.net/emqx
-    tag: "5dd123ade5526d3dade042f908407bec0df5a448"  # CI writes the commit SHA here, on the pull request that changed emqx/ (O14)
+    tag: "20f974409334b858eb15ed9a6b6555dee96fc786"  # CI writes the commit SHA here, on the pull request that changed emqx/ (O14)
   # Its requests and limits are in resources.yaml.
   # Users, admin accounts, sessions. New and empty; the restore Job copies cluster-01's
   # dmz/data/emqx into it (O163). Mounted at /opt/emqx/data.

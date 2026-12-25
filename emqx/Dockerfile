@@ -1,7 +1,7 @@
 # EMQX, the MQTT broker observers in Bathurst and the Central West stream into
 # (mqtt.bxmesh.net). The official image, with our config, ACL and an entrypoint
 # that turns /srv/secrets into EMQX's settings.
-FROM emqx/emqx:6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900
+FROM emqx/emqx:6.3.4@sha256:3822631a3805bff8ce84ef14ff8191c49032182efaf8b0ec254ba4128d94dcd1
 
 # EMQX runs as the image's own user, emqx (uid 1000), as the dmz zone's Pod
 # Security (restricted) requires. On cluster-01 it ran as root only because
